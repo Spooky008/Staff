@@ -7,14 +7,15 @@ Original file is located at
     https://colab.research.google.com/drive/1fxC52YfJjzABIzL9qDw7ijtixZjS3gBw
 """
 
-import unittest
 from abc import ABC, abstractmethod
 
+#abstract class manager
 class Manager(ABC):
   @abstractmethod
   def dosomething(self):
     pass
 
+#this is a class created to store address details
 class Address:
     def __init__(self,Street_number,Street_name,City,State,Postcode,Country):
         self.Street_number = Street_number
@@ -23,6 +24,7 @@ class Address:
         self.State = State
         self.Postcode = Postcode
 
+#this is a parent class people
 class People:
   def __init__(self,firstName,lastName,DOB,Address,MobilePhone):
         self.firstName=firstName
@@ -31,6 +33,7 @@ class People:
         self.Address=Address
         self.MobilePhone=MobilePhone
 
+#this is child class staff of people class
 class Staff(People):
     def __init__(self,firstName,lastName,DOB,Address,MobilePhone,staffID):
         self.firstName=firstName
@@ -41,12 +44,14 @@ class Staff(People):
         self.staffID=staffID
 
 
+#this is child class of the staff class, it was created to have more details and to differentiate it from academic staff
 class ProfessionalStaff(Staff,People):
     def __init__(self,firstName,lastName,DOB,Address,MobilePhone,staffID,ProfessionalPosition,Working_days):
         super().__init__(firstName,lastName,DOB,Address,MobilePhone,staffID)
         self.ProfessionalPosition = ProfessionalPosition
         self.Working_days = Working_days
 
+#this is child class of the staff class, it was created to have more details and to differentiate it from professional staff
 class AcademicStaff(Staff,People):
     def __init__(self,firstName,lastName,DOB,Address,MobilePhone,staffID,Academic_position,Teaching_subject,Research_area):
         super().__init__(firstName,lastName,DOB,Address,MobilePhone,staffID)
@@ -56,12 +61,13 @@ class AcademicStaff(Staff,People):
 
 
 
+#a class to display the menu to the user
 class Menu:
     def __init__(self):
       self.records = []
       self.record_id = 1
 
-
+    #display menu to user
     def display_menu(self):
         print("1. View All Records")
         print("2. Add Academic Staff")
@@ -72,18 +78,21 @@ class Menu:
         print("7. Quit")
         print()
 
+    #get user input
     def get_user_choice(self):
         choice = input("Enter your choice: ")
         print()
 
         return choice
 
+    #a function to create new academic staff
     def create_new_academicstaff(self,firstName, lastName, DOB, Address, MobilePhone, staffID,Academic_position,Teaching_subject,Research_area):
         new_staff = AcademicStaff(firstName, lastName, DOB, Address,MobilePhone,staffID,Academic_position,Teaching_subject,Research_area)
         self.records.append((self.record_id,new_staff))
 
         self.record_id +=1
 
+    #a function to add a new academic staff to the record after it has been created
     def add_academic_staff(self):
       while True:
         try:
@@ -117,12 +126,14 @@ class Menu:
         break
 
 
+    #a function to create new academic staff
     def create_new_professionalStaff(self, first_name, last_name, DOB, Address, MobilePhone, staffID,ProfessionalPosition,Working_days):
         new_staff = ProfessionalStaff(first_name, last_name, DOB, Address,MobilePhone,staffID,ProfessionalPosition,Working_days)
         self.records.append((self.record_id,new_staff))
 
         self.record_id +=1
 
+    #a function to add a new academic staff to the record after it has been created
     def add_professional_staff(self):
         while True:
           try:
@@ -159,6 +170,7 @@ class Menu:
           print()
           break
 
+    #a function to show records
     def show_records(self):
         for record_id,records in self.records:
           if isinstance(records,ProfessionalStaff):
@@ -189,6 +201,7 @@ class Menu:
 
 
 
+    #a function to search through the records based on the user input
     def search_records(self,query):
         results = []
         for record_id,records in self.records:
@@ -198,6 +211,7 @@ class Menu:
 
 
 
+    #a function to search for a specific staff based on the staff id provided by the user
     def search_staff(self):
         query = input("Enter staff id to find staff: ")
 
@@ -232,6 +246,7 @@ class Menu:
 
 
 
+    #a function to delete a record
     def delete_record(self):
       try:
         id=int(input("enter staff id to delete: "))
@@ -285,9 +300,7 @@ def main():
         elif choice == '5':
             menu.delete_record()
         elif choice == '6':
-            menu.u()
-        elif choice == '7':
-            print("Exiting...")
+            print("Exiting")
             break
         else:
             print("Invalid choice. Please choose again.")
